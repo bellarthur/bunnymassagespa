@@ -206,13 +206,13 @@ export function Footer() {
               Follow Us
             </h4>
             <div className="mt-4 flex gap-4">
-              {/* <a
-                href="#"
+              <a
+                href="https://www.instagram.com/bhunny_spa"
                 className="p-3 rounded-full bg-white/5 hover:bg-white/10 hover:shadow-lg hover:shadow-primary/20 transition"
               >
                 <Instagram size={18} />
               </a>
-              <a
+              {/* <a
                 href="#"
                 className="p-3 rounded-full bg-white/5 hover:bg-white/10 hover:shadow-lg hover:shadow-primary/20 transition"
               >
