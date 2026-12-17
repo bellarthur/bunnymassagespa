@@ -5,6 +5,7 @@ import "./globals.css"
 import { StickyNav } from "@/components/bunny_spa_design_system_components"
 import { Footer } from "@/components/Footer"
 import { SITE_URL } from "@/lib/seo"
+import { Analytics } from "@vercel/analytics/next"
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -94,6 +95,7 @@ export default function RootLayout({
         `}</style>
       </head>
       <body>
+        <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
