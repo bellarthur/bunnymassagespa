@@ -1,10 +1,11 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { StickyNav, DiscountSection, TestimonialsSection, BookingSection, FAQSection, Footer, AboutSection } from "@/components/bunny_spa_design_system_components"
+import { TestimonialsSection, BookingSection, FAQSection, AboutSection } from "@/components/bunny_spa_design_system_components"
 import HeroSection from "@/components/HeroSection"
 import { ServicesSection } from "@/components/ServicesSection"
 import ChatWidget from "@/components/ChatWidget"
+import ChristmasPromo from "@/components/ChristmasPromo"
 
 export default function BunnySpaLanding() {
   const [isVisible, setIsVisible] = useState(false)
@@ -32,8 +33,8 @@ export default function BunnySpaLanding() {
   return (
     <div className="min-h-screen bg-background">
       <HeroSection />
+      <ChristmasPromo />
       <ServicesSection />
-      {/* <DiscountSection /> */}
       <TestimonialsSection />
       <BookingSection />
       <AboutSection />

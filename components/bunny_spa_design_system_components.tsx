@@ -6,6 +6,7 @@ import { motion, useReducedMotion, Variants } from "framer-motion"
 import Link from "next/link"
 import { Menu, Phone, Mail, MapPin, Clock, Heart, ChevronLeft, ChevronRight, ChevronDown, Calendar, User, CheckCircle2 } from "lucide-react"
 import { useScrollToSection } from "@/lib/useScrollToSection"
+import { isChristmasPromoEligible, isChristmasPromoVisible } from "@/lib/christmas-promo"
 
 /**
  * BunnySpaDesignSystem_Components.jsx
@@ -898,6 +899,11 @@ function ActionButton({
 export function BookingSection() {
   const [step, setStep] = useState(1)
   const [rememberMe, setRememberMe] = useState(true)
+  const [showChristmasPromo, setShowChristmasPromo] = useState(true)
+
+  useEffect(() => {
+    setShowChristmasPromo(isChristmasPromoVisible())
+  }, [])
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -920,6 +926,7 @@ export function BookingSection() {
           email: user.email || "",
           phone: user.phone || "",
           service: user.service || "",
+          branch: user.branch || "",
         }))
       }
     }
@@ -932,6 +939,7 @@ export function BookingSection() {
     date: string;
     time: string;
     service: string;
+    branch: string;
     notes: string;
     [key: string]: string; // Index signature
   }
@@ -943,6 +951,7 @@ export function BookingSection() {
     date: "",
     time: "",
     service: "",
+    branch: "",
     notes: "",
   })
   interface FormErrors {
@@ -952,6 +961,7 @@ export function BookingSection() {
     name: string;
     email: string;
     service: string;
+    branch: string;
   }
 
   const [errors, setErrors] = useState<FormErrors>({
@@ -959,7 +969,8 @@ export function BookingSection() {
     time: "",
     name: "",
     email: "",
-    service: ""
+    service: "",
+    branch: "",
   })
 
   const [shakeKey, setShakeKey] = useState(0) // force re-render for shake
@@ -1010,14 +1021,18 @@ export function BookingSection() {
   // ---------------- Validation for Step 2 ----------------
   const validateStep2 = () => {
     let serviceError = ""
+    let branchError = ""
 
     if (!formData.service) serviceError = "Please select a service."
+    if (formData.branch !== "accra" && formData.branch !== "kumasi") {
+      branchError = "Please select a branch."
+    }
 
-    setErrors((prev) => ({ ...prev, service: serviceError }))
-    if (serviceError) {
+    setErrors((prev) => ({ ...prev, service: serviceError, branch: branchError }))
+    if (serviceError || branchError) {
       triggerShake()
     }
-    return !serviceError
+    return !serviceError && !branchError
   }
 
   // ---------------- Step Handlers ----------------
@@ -1028,6 +1043,7 @@ export function BookingSection() {
     email: formData.email,
     phone: formData.phone,
     service: formData.service,
+    branch: formData.branch,
   }))
 }
     if (step === 1) {
@@ -1044,6 +1060,7 @@ export function BookingSection() {
     email: formData.email,
     phone: formData.phone,
     service: formData.service,
+    branch: formData.branch,
   }))
 }
     setStep(3)
@@ -1083,6 +1100,16 @@ export function BookingSection() {
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground">
             Book Your Session
           </h2>
+          {showChristmasPromo && (
+            <p className="mx-auto mt-4 max-w-2xl rounded-xl border border-amber-200/30 bg-[#5b0713]/90 px-4 py-3 text-sm leading-relaxed text-white sm:text-base">
+              <span className="font-semibold text-amber-200">
+                Christmas Special: 20% off all massages
+              </span>{" "}
+              for appointments in December 15–25, 2026. 
+              {/* Select eligible massage to include the offer in your WhatsApp
+              booking request. */}
+            </p>
+          )}
           {/* <p className="text-muted-foreground max-w-2xl mx-auto mt-3">
             A guided 3-step booking that’s simple, elegant, and reassuring.
           </p> */}
@@ -1251,8 +1278,34 @@ export function BookingSection() {
                       </div>
                     ))}
                     <div>
-                      <label className="block text-sm font-medium text-white/80 mb-2">Service</label>
+                      <label htmlFor="branch" className="block text-sm font-medium text-white/80 mb-2">
+                        Branch
+                      </label>
                       <select
+                        id="branch"
+                        name="branch"
+                        value={formData.branch}
+                        onChange={handleInputChange}
+                        className={`w-full px-4 py-3 rounded-xl text-white ${
+                          errors.branch
+                            ? "border-red-500 focus:border-red-500 focus:ring-red-400"
+                            : "border-white/20 focus:border-primary focus:ring-primary/40"
+                        } bg-white/10 transition`}
+                      >
+                        <option value="" disabled>
+                          Select a branch
+                        </option>
+                        <option value="accra">Accra</option>
+                        <option value="kumasi">Kumasi</option>
+                      </select>
+                      {errors.branch && (
+                        <p className="text-xs text-destructive mt-2">{errors.branch}</p>
+                      )}
+                    </div>
+                    <div>
+                      <label htmlFor="service" className="block text-sm font-medium text-white/80 mb-2">Service</label>
+                      <select
+                        id="service"
                         name="service"
                         value={formData.service}
                         onChange={handleInputChange}
@@ -1280,6 +1333,12 @@ export function BookingSection() {
                         <p className="text-xs text-destructive mt-2">{errors.service}</p>
                       )}
                     </div>
+                    {isChristmasPromoEligible(formData.date, formData.service) && (
+                      <p className="rounded-lg border border-amber-200/30 bg-amber-200/10 px-4 py-3 text-sm text-amber-100">
+                        Your WhatsApp request will include the 20% Christmas
+                        massage offer.
+                      </p>
+                    )}
                     <div>
                       <label className="block text-sm font-medium text-white/80 mb-2">
                         Notes (Optional)
@@ -1315,6 +1374,7 @@ export function BookingSection() {
                             email: formData.email,
                             phone: formData.phone,
                             service: formData.service,
+                            branch: formData.branch,
                           }))
                         }
                         const formattedTime = new Date(`1970-01-01T${formData.time}`).toLocaleTimeString([], {
@@ -1323,7 +1383,20 @@ export function BookingSection() {
                           hour12: true,
                         });
 
-                        let message = `Hi, I'd like to book a session for ${formData.service} on ${formData.date} at ${formattedTime}.\n\n`;
+                        const branchDetails = {
+                          accra: { label: "Accra", whatsapp: "233596202033" },
+                          kumasi: { label: "Kumasi", whatsapp: "233247932681" },
+                        } as const
+                        const branch =
+                          formData.branch === "accra"
+                            ? branchDetails.accra
+                            : branchDetails.kumasi
+                        const promoEligible = isChristmasPromoEligible(formData.date, formData.service)
+                        let message = `Hi, I'd like to book a session at the ${branch.label} branch for ${formData.service} on ${formData.date} at ${formattedTime}.\n\n`
+
+                        if (promoEligible) {
+                          message += "Please apply the 20% Christmas massage offer to this booking.\n\n"
+                        }
 
                         if (formData.name.trim()) {
                           message += `Name: ${formData.name}\n`;
@@ -1339,7 +1412,7 @@ export function BookingSection() {
                         }
 
                         window.open(
-                          `https://wa.me/233247932681?text=${encodeURIComponent(message)}`,
+                          `https://wa.me/${branch.whatsapp}?text=${encodeURIComponent(message)}`,
                           "_blank"
                         )
                         }}
