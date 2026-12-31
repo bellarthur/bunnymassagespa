@@ -72,7 +72,7 @@ export default function CouplesPage() {
 
       <section className="mt-6">
         <h2 className="text-2xl font-semibold">Details</h2>
-        <p className="mt-2">Duration: 1 hr 30 mins — Price: ₵1600</p>
+        <p className="mt-2">Duration: 1 hr 30 mins — Price: ₵1700</p>
         <p className="mt-2">
           Ideal for anniversaries, romantic occasions, or simply reconnecting with a loved one.
           Each partner enjoys a customized massage experience simultaneously in the same room.

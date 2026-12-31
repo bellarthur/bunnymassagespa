@@ -281,8 +281,8 @@ function RippleCard() {
           className="w-24 h-24 object-cover rounded-xl pointer-events-none select-none"
         />
         <div>
-          <div className="text-lg font-semibold text-white">Pedicures/manicures</div>
-          <div className="text-sm text-white/80">₵300</div>
+          <div className="text-lg font-semibold text-white">Pedicure / Manicure</div>
+          <div className="text-sm text-white/80">40 mins · ₵300</div>
         </div>
       </div>
       <div className="mt-4">
@@ -1327,6 +1327,7 @@ export function BookingSection() {
                         <option value="couples">Couples Massage</option>
                         <option value="pedicures-manicures">Pedicures/Manicures</option>
                         <option value="waxing">Waxing</option>
+                        <option value="facial-treatment">Facial Treatment</option>
                         <option value="head-foot">Head & Foot Massage</option>
                       </select>
                       {errors.service && (

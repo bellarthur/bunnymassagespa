@@ -69,8 +69,8 @@ export default function SensualPage() {
       <section className="max-w-4xl mx-auto px-6 py-16">
         <h2 className="text-2xl font-semibold">Details</h2>
         <p className="mt-3 text-base">
-          <span className="font-medium text-primary">Duration:</span> 1 hr 30 mins —{" "}
-          <span className="font-medium text-primary">Price:</span> ₵1000
+          <span className="font-medium text-primary">Duration:</span> 45 or 90 mins —{" "}
+          <span className="font-medium text-primary">Price:</span> ₵1100 (45 mins) / ₵1300 (90 mins)
         </p>
         <p className="mt-3 text-muted-foreground leading-relaxed">
           This service is designed for deep relaxation and sensory focus. Our professional therapists ensure a serene,

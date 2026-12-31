@@ -22,6 +22,7 @@ export default function WaxingPage() {
 
       <section className="mt-8">
         <h2 className="text-2xl font-semibold">Details</h2>
+        <p className="mt-3"><strong>Duration:</strong> 40 mins</p>
         <p className="mt-3"><strong>Price:</strong> ₵300</p>
         <p className="mt-3 leading-relaxed text-muted-foreground">
           Contact us when booking to confirm waxing availability and discuss the treatment area. Appointments are available at our Accra and Kumasi locations.

@@ -69,8 +69,8 @@ export default function NuruPage() {
       <section className="max-w-4xl mx-auto pt-16">
         <h2 className="text-2xl font-semibold">Details</h2>
         <p className="mt-3 text-base">
-          <span className="font-medium text-primary">Duration:</span> 1 hr 30 mins —{" "}
-          <span className="font-medium text-primary">Price:</span> ₵1000
+          <span className="font-medium text-primary">Duration:</span> 45 or 90 mins —{" "}
+          <span className="font-medium text-primary">Price:</span> ₵1000 (45 mins) / ₵1200 (90 mins)
         </p>
         <p className="mt-3 text-muted-foreground leading-relaxed">
           This premium session combines skin contact and fluid movements using a high-quality Nuru gel designed to

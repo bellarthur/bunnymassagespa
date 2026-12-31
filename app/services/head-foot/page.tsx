@@ -68,7 +68,7 @@ export default function HeadFootPage() {
 
       <section className="mt-6">
         <h2 className="text-2xl font-semibold">Details</h2>
-        <p className="mt-2">Price: ₵800</p>
+        <p className="mt-2">Duration: 1 hour — Price: ₵800</p>
         <p className="mt-2">
           This treatment concentrates on pressure points in the scalp, temples, and feet to help reduce fatigue and
           encourage full-body relaxation. It is ideal when you want targeted relief in a shorter, restorative session.

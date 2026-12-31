@@ -70,7 +70,7 @@ export default function EroticPage() {
 
       <section className="mt-6">
         <h2 className="text-2xl font-semibold">Details</h2>
-        <p className="mt-2">Duration: 1 hr 30 mins — Price: ₵1000</p>
+        <p className="mt-2">Duration: 45 or 90 mins — Price: ₵900 (45 mins) / ₵1100 (90 mins)</p>
         <p className="mt-2">
           Conducted in a private and professional setting, this session emphasizes comfort, respect, and confidentiality.
         </p>

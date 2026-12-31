@@ -41,8 +41,8 @@ const SERVICES = [
   },
   {
     name: "Nuru Massage",
-    price: "1000",
-    duration: "1 hr 30 mins",
+    price: "1000 / ₵1200",
+    duration: "45 / 90 mins",
     description:
       "Luxurious skin-to-skin experience using premium gel for total relaxation.",
     image: "/media/nuru-massage.jpg",
@@ -50,13 +50,13 @@ const SERVICES = [
   },
   {
     name: "Sensual Massage",
-    price: "1100",
-    duration: "1 hr 30 mins",
+    price: "1100 / ₵1300",
+    duration: "45 / 90 mins",
     description: "An intimate massage crafted to calm the senses and restore balance.",
     image: "/media/sensual-massage.jpg",
     alt: "Dimly-lit sensual massage setting",
   },
-  { name: "Erotic Massage", price: "1000", duration: "1 hr 30 mins", description: "A focused experience designed for pleasure and deep relaxation.", image: "/media/erotic-massage.avif", alt: "Candles and warm lighting around massage table", },
+  { name: "Erotic Massage", price: "900 / ₵1100", duration: "45 / 90 mins", description: "A focused experience designed for pleasure and deep relaxation.", image: "/media/erotic-massage.avif", alt: "Candles and warm lighting around massage table", },
   {
     name: "Full Combination",
     price: "1500",
@@ -76,7 +76,7 @@ const SERVICES = [
   {
     name: "Head & Foot Massage",
     price: "800",
-    duration: "New",
+    duration: "1 hour",
     description:
       "A relaxing treatment focusing on the head and feet for overall wellness.",
     image: "/media/head-foot-massage.png",
@@ -85,7 +85,7 @@ const SERVICES = [
   {
     name: "Pedicures/Manicures",
     price: "300",
-    duration: "60 mins",
+    duration: "40 mins",
     description:
       "Nail and cuticle care with soothing finishing touches for polished hands and feet.",
     image: "/media/pedicure-menicure.webp",
@@ -94,10 +94,18 @@ const SERVICES = [
   {
     name: "Waxing",
     price: "300",
-    duration: "By appointment",
+    duration: "40 mins",
     description: "Professional waxing services available by appointment.",
     image: "/media/waxing.jpeg",
     alt: "Spa treatment setting",
+  },
+  {
+    name: "Facial Treatment",
+    price: "300",
+    duration: "40 mins",
+    description: "A relaxing facial treatment available by appointment.",
+    image: "/health-spa-afro-woman-relaxing-in-spa-with-closed-eyes.jpg",
+    alt: "Guest relaxing during a spa treatment",
   },
 ]
 
@@ -113,6 +121,7 @@ const SERVICE_SLUGS: { [key: string]: string } = {
   "Couple Massage": "couples",
   "Pedicures/Manicures": "pedicures-manicures",
   Waxing: "waxing",
+  "Facial Treatment": "facial-treatment",
   "Head & Foot Massage": "head-foot",
 }
 

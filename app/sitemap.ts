@@ -21,6 +21,8 @@ const ROUTES = [
   "/services/head-foot",
   "/services/pedicures-manicures",
   "/services/waxing",
+  "/services/facial-treatment",
+  "/services/waxing",
   "/services/swedish-nuru",
 ]
 
